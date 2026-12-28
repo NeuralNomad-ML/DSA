@@ -4,11 +4,16 @@
 |-------|-------|
 | **Platform** | LeetCode |
 | **Difficulty** | Easy |
-| **Language** | java |
+| **Language** | python3 |
 | **Solved On** | December 28, 2026 |
 | **Link** | [View Problem](https://leetcode.com/problems/largest-number-at-least-twice-of-others/) |
 | **Runtime** | 0 ms |
-| **Memory** | 42.9 MB |
+| **Memory** | 19 MB |
+
+## Approach
+
+max(nums)   to find maximum
+nums.index(maximum)   for index of the  maximum
 
 ## Problem Description
 
@@ -17,7 +22,7 @@
 <p>Determine whether the largest element in the array is <strong>at least twice</strong> as much as every other number in the array. If it is, return <em>the <strong>index</strong> of the largest element, or return </em><code>-1</code><em> otherwise</em>.</p>
 
 <p>&nbsp;</p>
-<p><span class="float-right -my-0.5 ml-2 inline-flex select-none items-center" data-example-lang-controls=""><span role="group" class="inline-flex h-6 items-center rounded-sd-md bg-sd-muted p-0.5" data-example-lang-toggle=""><button type="button" aria-pressed="true" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-sd-border bg-sd-background text-sd-foreground">Original</button><button type="button" aria-pressed="false" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-transparent text-sd-muted-foreground hover:text-sd-foreground">Java</button></span></span><strong class="example">Example 1:</strong></p>
+<p><span class="float-right -my-0.5 ml-2 inline-flex select-none items-center" data-example-lang-controls=""><span role="group" class="inline-flex h-6 items-center rounded-sd-md bg-sd-muted p-0.5" data-example-lang-toggle=""><button type="button" aria-pressed="true" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-sd-border bg-sd-background text-sd-foreground">Original</button><button type="button" aria-pressed="false" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-transparent text-sd-muted-foreground hover:text-sd-foreground">Python3</button></span></span><strong class="example">Example 1:</strong></p>
 
 <pre><strong>Input:</strong> nums = [3,6,1,0]
 <strong>Output:</strong> 1
@@ -48,34 +53,35 @@ The index of value 6 is 1, so we return 1.
 <details>
 <summary>Click to expand</summary>
 
-**Title**: Java 100% Speed
-**Author**: [@tjutbryan](https://leetcode.com/tjutbryan/)
-**Upvotes**: 8 👍
-**Link**: [View Original Post](https://leetcode.com/problems/largest-number-at-least-twice-of-others/solutions/884370/)
+**Title**: Python Elegant & Short | O(n) time one pass | O(1) space | 98.3% faster | 99.7% memory
+**Author**: [@Kyrylo-Ktl](https://leetcode.com/Kyrylo-Ktl/)
+**Upvotes**: 31 👍
+**Link**: [View Original Post](https://leetcode.com/problems/largest-number-at-least-twice-of-others/solutions/2383331/)
 
 ---
 
-```
-/*
-Runtime: 0 ms, faster than 100.00% of Java online submissions for Largest Number At Least Twice of Others.
-Memory Usage: 36.8 MB, less than 95.16% of Java online submissions for Largest Number At Least Twice of Others.
-*/
+![image](https://assets.leetcode.com/users/images/c25ff72b-bf86-419e-ac31-2346da697e7d_1659708965.3972194.png)
 
-class Solution {
-    public int dominantIndex(int[] nums) {
-        int max = Integer.MIN_VALUE;
-        for(int i : nums){
-            max = Math.max(i,max);
-        }
-        int pos = 0;
-        for(int x = 0; x < nums.length; x++){
-            if (nums[x] == max) pos = x;
-            int twice = nums[x] * 2;
-            if(twice > max && nums[x] != max) return -1;
-        }
-        return pos;
-    }
-}
 ```
+def dominantIndex(self, nums: List[int]) -> int:
+	first_max = second_max = -1
+	max_ind = 0
+
+	for i, num in enumerate(nums):
+		if num >= first_max:
+			first_max, second_max = num, first_max
+			max_ind = i
+		elif num > second_max:
+			second_max = num
+
+	if first_max < 2*second_max:
+		max_ind = -1
+
+	return max_ind
+```
+
+If you like this solution remember to **upvote it** to let me know.
+
+
 
 </details>
