@@ -4,11 +4,16 @@
 |-------|-------|
 | **Platform** | LeetCode |
 | **Difficulty** | Easy |
-| **Language** | java |
+| **Language** | python3 |
 | **Solved On** | December 29, 2026 |
 | **Link** | [View Problem](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) |
-| **Runtime** | 1 ms |
-| **Memory** | 94.4 MB |
+| **Runtime** | 55 ms |
+| **Memory** | 28.7 MB |
+
+## Approach
+
+use float('inf') for taking min value and also remeber the logic find min prices till now and how much i will get if i see it at is it the max or not ?
+
 
 ## Problem Description
 
@@ -19,7 +24,7 @@
 <p>Return <em>the maximum profit you can achieve from this transaction</em>. If you cannot achieve any profit, return <code>0</code>.</p>
 
 <p>&nbsp;</p>
-<p><span class="float-right -my-0.5 ml-2 inline-flex select-none items-center" data-example-lang-controls=""><span role="group" class="inline-flex h-6 items-center rounded-sd-md bg-sd-muted p-0.5" data-example-lang-toggle=""><button type="button" aria-pressed="true" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-sd-border bg-sd-background text-sd-foreground">Original</button><button type="button" aria-pressed="false" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-transparent text-sd-muted-foreground hover:text-sd-foreground">Java</button></span></span><strong class="example">Example 1:</strong></p>
+<p><span class="float-right -my-0.5 ml-2 inline-flex select-none items-center" data-example-lang-controls=""><span role="group" class="inline-flex h-6 items-center rounded-sd-md bg-sd-muted p-0.5" data-example-lang-toggle=""><button type="button" aria-pressed="true" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-sd-border bg-sd-background text-sd-foreground">Original</button><button type="button" aria-pressed="false" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-transparent text-sd-muted-foreground hover:text-sd-foreground">Python3</button></span></span><strong class="example">Example 1:</strong></p>
 
 <pre><strong>Input:</strong> prices = [7,1,5,3,6,4]
 <strong>Output:</strong> 5
@@ -48,99 +53,281 @@ Note that buying on day 2 and selling on day 1 is not allowed because you must b
 <details>
 <summary>Click to expand</summary>
 
-**Title**: [Java/C++] best-ever EXPLANATION could possible
-**Author**: [@hi-malik](https://leetcode.com/hi-malik/)
-**Upvotes**: 1435 👍
-**Link**: [View Original Post](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/solutions/1735493/)
+**Title**: 【Video】Keep minimum price solution
+**Author**: [@niits](https://leetcode.com/niits/)
+**Upvotes**: 623 👍
+**Link**: [View Original Post](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/solutions/5501275/)
 
 ---
 
-Let\'s understand this problem by an **imagination**. **Imagine** you have given a **time machine**, you can go to **past** to **buy** the **stock** of your choice when the price is very least. And again using that **time machine** you went into **future** to **sell** the **stock**.
+# Intuition
+Keep minimum price.
 
-![image](https://assets.leetcode.com/users/images/21002ba2-d686-4465-8486-38e3ccd4a063_1643683166.0503008.png)
+---
 
-By doing that you have achieve **maximum profit**. From `buying at very least price and selling at very higher price`. **And you have become rich now!**
+# Solution Video
 
-![image](https://assets.leetcode.com/users/images/2950d9ce-0000-49dd-8270-cdfbf8a7a6af_1643683545.5999126.png)
+https://youtu.be/NG4ZDYD4a2o
 
-Now let\'s just understand it with our given example,
-**Input**: prices = [7,1,5,3,6,4]
-**Output**: 5
+### \u2B50\uFE0F\u2B50\uFE0F Don\'t forget to subscribe to my channel! \u2B50\uFE0F\u2B50\uFE0F
 
-![image](https://assets.leetcode.com/users/images/ca7614a0-a717-48c1-a4ba-7fba42046941_1643684561.8969386.png)
+**\u25A0 Subscribe URL**
+http://www.youtube.com/channel/UC9RMNwYTL3SXCP6ShLWVFww?sub_confirmation=1
 
-`Remember one rule :- You can only buy one time & sell one time`
+Subscribers: 4,197
+Thank you for your support!
 
-* So, if **buy at 7** & **sell at any time in the future**, we\'ll face loss. Because **buying price** is way **higher** then **selling price** available we have
-* Now, I have seen a dip & I **buy at 1** & **sell at 5** my **overall profit** will be **5 - 1 = 4**
+---
 
-* But what if, I had **buy at 1** & **sell at 6** my profit will be **6 - 1 = 5**. Which is **greater then my overall profit**. So, i will **update** my **overall profit** with new value.
-* Now we have done as further we don\'t have any higher point to sell. We will **return our answer.**
+# Approach
 
-**I hope now question, approach is absolute clear.**
-
-*code each line explained :* `Similar for C++, Java`
+Simply, when we find low price of stock, we should buy it so that we can get maximum profit in a later day.
 
 ```
-{
-        int lsf = Integer.MAX_VALUE; // least so far
-        int op = 0; // overall profit
-        int pist = 0; // profit if sold today
+Input: prices = [7,1,5,3,6,4]
+```
+Initialize
+```
+buy_price = 7
+profit = 0
+
+7 is the first price in input array
+```
+We start from index `1`.
+
+```
+[7,1,5,3,6,4]
+   p
+
+buy_price = 7
+profit = 0
+```
+We find `price 1`. Let\'s think about whether we should update `buy_price` or not.
+
+As I told you, we should buy the stock when we find low price because there is possiblity that we can get maximum profit in a later day.
+
+Caculation of profit is very simple
+
+```
+profit = current price - buy price
+```
+At day 1, we find `price 1`, so we should buy it at day 1. Update `buy_price` with `price 1`
+```
+buy_price = 1
+```
+Then calclate profit.
+```
+profit = max(profit, current price - buy price)
+0 = max(0, 1 - 1)
+```
+Next, I\'ll speed up.
+```
+[7,1,5,3,6,4]
+     p
+
+buy_price = 1
+profit = 0
+```
+Update `buy_price`? \u2192 No, because previous `buy_price` is lower than current price.
+
+Calculate profit.
+```
+profit = max(0, 5 - 1)
+= 4
+```
+Next,
+```
+[7,1,5,3,6,4]
+       p
+
+buy_price = 1
+profit = 4
+```
+Update `buy_price`? \u2192 No
+Calculate profit.
+```
+profit = max(4, 3 - 1)
+= 4
+```
+Next,
+```
+[7,1,5,3,6,4]
+         p
+
+buy_price = 1
+profit = 4
+```
+Update `buy_price`? \u2192 No
+Calculate profit.
+```
+profit = max(4, 6 - 1)
+= 5
+```
+Next,
+```
+[7,1,5,3,6,4]
+           p
+
+buy_price = 1
+profit = 5
+```
+Update `buy_price`? \u2192 No
+Calculate profit.
+```
+profit = max(5, 4 - 1)
+= 5
+```
+Finish iteration.
+
+```
+return 5
+```
+
+Easy!\uD83D\uDE04
+Let\'s see solution codes and step by step algorithm!
+
+---
+
+\u2B50\uFE0F I recently created a video on how I\'ve been using LeetCode to learn.
+
+https://youtu.be/bU_dXCOWHls
+
+---
+
+# Complexity
+- Time complexity: $$O(n)$$
+<!-- Add your time complexity here, e.g. $$O(n)$$ -->
+
+- Space complexity: $$O(1)$$
+<!-- Add your space complexity here, e.g. $$O(n)$$ -->
+
+
+```python []
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        buy_price = prices[0]
+        profit = 0
+
+        for p in prices[1:]:
+            if buy_price > p:
+                buy_price = p
+            
+            profit = max(profit, p - buy_price)
         
-        for(int i = 0; i < prices.length; i++){
-            if(prices[i] < lsf){ // if we found new buy value which is more smaller then previous one
-                lsf = prices[i]; // update our least so far
-            }
-            pist = prices[i] - lsf; // calculating profit if sold today by, Buy - sell
-            if(op < pist){ // if pist is more then our previous overall profit
-                op = pist; // update overall profit
-            }
-        }
-        return op; // return op 
+        return profit
 ```
+```javascript []
+var maxProfit = function(prices) {
+    let buyPrice = prices[0];
+    let profit = 0;
 
-**Java**
+    for (let i = 1; i < prices.length; i++) {
+        if (buyPrice > prices[i]) {
+            buyPrice = prices[i];
+        }
+
+        profit = Math.max(profit, prices[i] - buyPrice);
+    }
+
+    return profit;    
+};
 ```
+```java []
 class Solution {
     public int maxProfit(int[] prices) {
-        int lsf = Integer.MAX_VALUE;
-        int op = 0;
-        int pist = 0;
-        
-        for(int i = 0; i < prices.length; i++){
-            if(prices[i] < lsf){
-                lsf = prices[i];
+        int buyPrice = prices[0];
+        int profit = 0;
+
+        for (int i = 1; i < prices.length; i++) {
+            if (buyPrice > prices[i]) {
+                buyPrice = prices[i];
             }
-            pist = prices[i] - lsf;
-            if(op < pist){
-                op = pist;
-            }
+
+            profit = Math.max(profit, prices[i] - buyPrice);
         }
-        return op;
+
+        return profit;        
     }
 }
 ```
-**C++**
-```
+```C++ []
 class Solution {
 public:
     int maxProfit(vector<int>& prices) {
-        int lsf = INT_MAX;
-        int op = 0;
-        int pist = 0;
-        
-        for(int i = 0; i < prices.size(); i++){
-            if(prices[i] < lsf){
-                lsf = prices[i];
+        int buyPrice = prices[0];
+        int profit = 0;
+
+        for (int i = 1; i < prices.size(); i++) {
+            if (buyPrice > prices[i]) {
+                buyPrice = prices[i];
             }
-            pist = prices[i] - lsf;
-            if(op < pist){
-                op = pist;
-            }
+
+            profit = max(profit, prices[i] - buyPrice);
         }
-        return op;
+
+        return profit;        
     }
 };
 ```
+
+## Step by Step Algorithm
+
+1. **Initialize Variables**:
+Initialize `buy_price` to the first price in the list and `profit` to 0.
+
+```python
+buy_price = prices[0]
+profit = 0
+```
+
+2. **Iterate Over Prices**
+Loop through each price starting from the second price (`prices[1:]`).
+
+```python
+for p in prices[1:]:
+```
+
+3. **Update Buy Price**
+If the current price (`p`) is less than the previously set `buy_price`, update `buy_price` to the current price. This ensures that we buy at the lowest price possible.
+
+```python
+if buy_price > p:
+    buy_price = p
+```
+
+4. **Calculate Profit**
+Calculate the profit by subtracting the `buy_price` from the current price (`p`). Update `profit` to the maximum value between the current profit and the calculated profit. This ensures we keep track of the maximum profit throughout the iteration.
+
+```python
+profit = max(profit, p - buy_price)
+```
+
+5. **Return Maximum Profit**
+After the loop, return the final value of `profit`, which represents the maximum profit achievable from buying and selling stocks.
+
+```python
+return profit
+```
+
+---
+
+Thank you for reading my post.
+Please upvote it and don\'t forget to subscribe to my channel!
+
+# \u2B50\uFE0F Subscribe URL
+http://www.youtube.com/channel/UC9RMNwYTL3SXCP6ShLWVFww?sub_confirmation=1
+
+# \u2B50\uFE0F Twitter
+https://twitter.com/CodingNinjaAZ
+
+# \u2B50\uFE0F My previous post and video
+#392 Is Subsequence
+
+post
+https://leetcode.com/problems/is-subsequence/solutions/4934555/video-two-pointer-solution/
+
+video
+https://youtu.be/2FYJxatZnxE
+
 
 </details>
