@@ -4,3 +4,4 @@ Check these off as you review them!
 
 - [ ] **Third Maximum Number** (LeetCode - Easy) | [View Solution](./LeetCode/Easy/Third%20Maximum%20Number)
 - [ ] **Best Time to Buy and Sell Stock** (LeetCode - Easy) | [View Solution](./LeetCode/Easy/Best%20Time%20to%20Buy%20and%20Sell%20Stock)
+- [ ] **Two Sum** (LeetCode - Easy) | [View Solution](./LeetCode/Easy/Two%20Sum)
