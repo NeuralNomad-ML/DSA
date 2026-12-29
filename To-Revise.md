@@ -6,3 +6,4 @@ Check these off as you review them!
 - [ ] **Best Time to Buy and Sell Stock** (LeetCode - Easy) | [View Solution](./LeetCode/Easy/Best%20Time%20to%20Buy%20and%20Sell%20Stock)
 - [ ] **Two Sum** (LeetCode - Easy) | [View Solution](./LeetCode/Easy/Two%20Sum)
 - [ ] **Two Sum II - Input Array Is Sorted** (LeetCode - Medium) | [View Solution](./LeetCode/Medium/Two%20Sum%20II%20-%20Input%20Array%20Is%20Sorted)
+- [ ] **3Sum** (LeetCode - Medium) | [View Solution](./LeetCode/Medium/3Sum)
