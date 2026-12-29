@@ -13,3 +13,6 @@ All solved problems organized by pattern/category.
 
 ## Dsa python
 - [Third Maximum Number](./LeetCode/Easy/Third%20Maximum%20Number) - *Easy*
+
+## Dsa java
+- [Best Time to Buy and Sell Stock](./LeetCode/Easy/Best%20Time%20to%20Buy%20and%20Sell%20Stock) - *Easy*
