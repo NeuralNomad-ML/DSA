@@ -16,5 +16,6 @@ All solved problems organized by pattern/category.
 - [Third Maximum Number](./LeetCode/Easy/Third%20Maximum%20Number) - *Easy*
 
 ## Dsa java
+- [3Sum](./LeetCode/Medium/3Sum) - *Medium*
 - [Two Sum](./LeetCode/Easy/Two%20Sum) - *Easy*
 - [Best Time to Buy and Sell Stock](./LeetCode/Easy/Best%20Time%20to%20Buy%20and%20Sell%20Stock) - *Easy*
