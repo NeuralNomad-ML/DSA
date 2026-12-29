@@ -12,6 +12,7 @@ All solved problems organized by pattern/category.
 - [Binary Search](./LeetCode/Easy/Binary%20Search) - *Easy*
 
 ## Dsa python
+- [Two Sum II - Input Array Is Sorted](./LeetCode/Medium/Two%20Sum%20II%20-%20Input%20Array%20Is%20Sorted) - *Medium*
 - [Third Maximum Number](./LeetCode/Easy/Third%20Maximum%20Number) - *Easy*
 
 ## Dsa java
