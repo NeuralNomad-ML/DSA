@@ -12,6 +12,7 @@ All solved problems organized by pattern/category.
 - [Binary Search](./LeetCode/Easy/Binary%20Search) - *Easy*
 
 ## Dsa python
+- [Missing Number](./LeetCode/Easy/Missing%20Number) - *Easy*
 - [Single Number](./LeetCode/Easy/Single%20Number) - *Easy*
 - [Contains Duplicate](./LeetCode/Easy/Contains%20Duplicate) - *Easy*
 - [Two Sum II - Input Array Is Sorted](./LeetCode/Medium/Two%20Sum%20II%20-%20Input%20Array%20Is%20Sorted) - *Medium*
