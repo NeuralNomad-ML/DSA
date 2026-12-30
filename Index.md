@@ -12,6 +12,7 @@ All solved problems organized by pattern/category.
 - [Binary Search](./LeetCode/Easy/Binary%20Search) - *Easy*
 
 ## Dsa python
+- [Remove Duplicates from Sorted Array](./LeetCode/Easy/Remove%20Duplicates%20from%20Sorted%20Array) - *Easy*
 - [Move Zeroes](./LeetCode/Easy/Move%20Zeroes) - *Easy*
 - [Remove Element](./LeetCode/Easy/Remove%20Element) - *Easy*
 - [Find the Duplicate Number](./LeetCode/Medium/Find%20the%20Duplicate%20Number) - *Medium*
