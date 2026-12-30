@@ -9,3 +9,4 @@ Check these off as you review them!
 - [ ] **3Sum** (LeetCode - Medium) | [View Solution](./LeetCode/Medium/3Sum)
 - [ ] **Single Number** (LeetCode - Easy) | [View Solution](./LeetCode/Easy/Single%20Number)
 - [ ] **Missing Number** (LeetCode - Easy) | [View Solution](./LeetCode/Easy/Missing%20Number)
+- [ ] **Find the Duplicate Number** (LeetCode - Medium) | [View Solution](./LeetCode/Medium/Find%20the%20Duplicate%20Number)
