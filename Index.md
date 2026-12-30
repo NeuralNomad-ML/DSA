@@ -12,6 +12,7 @@ All solved problems organized by pattern/category.
 - [Binary Search](./LeetCode/Easy/Binary%20Search) - *Easy*
 
 ## Dsa python
+- [Remove Element](./LeetCode/Easy/Remove%20Element) - *Easy*
 - [Find the Duplicate Number](./LeetCode/Medium/Find%20the%20Duplicate%20Number) - *Medium*
 - [Missing Number](./LeetCode/Easy/Missing%20Number) - *Easy*
 - [Single Number](./LeetCode/Easy/Single%20Number) - *Easy*
