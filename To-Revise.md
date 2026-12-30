@@ -8,3 +8,4 @@ Check these off as you review them!
 - [ ] **Two Sum II - Input Array Is Sorted** (LeetCode - Medium) | [View Solution](./LeetCode/Medium/Two%20Sum%20II%20-%20Input%20Array%20Is%20Sorted)
 - [ ] **3Sum** (LeetCode - Medium) | [View Solution](./LeetCode/Medium/3Sum)
 - [ ] **Single Number** (LeetCode - Easy) | [View Solution](./LeetCode/Easy/Single%20Number)
+- [ ] **Missing Number** (LeetCode - Easy) | [View Solution](./LeetCode/Easy/Missing%20Number)
