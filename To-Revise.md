@@ -11,3 +11,4 @@ Check these off as you review them!
 - [ ] **Missing Number** (LeetCode - Easy) | [View Solution](./LeetCode/Easy/Missing%20Number)
 - [ ] **Find the Duplicate Number** (LeetCode - Medium) | [View Solution](./LeetCode/Medium/Find%20the%20Duplicate%20Number)
 - [ ] **Remove Element** (LeetCode - Easy) | [View Solution](./LeetCode/Easy/Remove%20Element)
+- [ ] **Remove Duplicates from Sorted Array** (LeetCode - Easy) | [View Solution](./LeetCode/Easy/Remove%20Duplicates%20from%20Sorted%20Array)
