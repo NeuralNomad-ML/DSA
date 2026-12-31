@@ -4,11 +4,11 @@
 |-------|-------|
 | **Platform** | LeetCode |
 | **Difficulty** | Easy |
-| **Language** | python3 |
+| **Language** | java |
 | **Solved On** | December 31, 2026 |
 | **Link** | [View Problem](https://leetcode.com/problems/reverse-string/) |
-| **Runtime** | 8 ms |
-| **Memory** | 30 MB |
+| **Runtime** | 2 ms |
+| **Memory** | 49.5 MB |
 
 ## Problem Description
 
@@ -17,7 +17,7 @@
 <p>You must do this by modifying the input array <a href="https://en.wikipedia.org/wiki/In-place_algorithm" target="_blank">in-place</a> with <code>O(1)</code> extra memory.</p>
 
 <p>&nbsp;</p>
-<p><span class="float-right -my-0.5 ml-2 inline-flex select-none items-center" data-example-lang-controls=""><span role="group" class="inline-flex h-6 items-center rounded-sd-md bg-sd-muted p-0.5" data-example-lang-toggle=""><button type="button" aria-pressed="true" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-sd-border bg-sd-background text-sd-foreground">Original</button><button type="button" aria-pressed="false" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-transparent text-sd-muted-foreground hover:text-sd-foreground">Python3</button></span></span><strong class="example">Example 1:</strong></p>
+<p><span class="float-right -my-0.5 ml-2 inline-flex select-none items-center" data-example-lang-controls=""><span role="group" class="inline-flex h-6 items-center rounded-sd-md bg-sd-muted p-0.5" data-example-lang-toggle=""><button type="button" aria-pressed="true" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-sd-border bg-sd-background text-sd-foreground">Original</button><button type="button" aria-pressed="false" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-transparent text-sd-muted-foreground hover:text-sd-foreground">Java</button></span></span><strong class="example">Example 1:</strong></p>
 <pre><strong>Input:</strong> s = ["h","e","l","l","o"]
 <strong>Output:</strong> ["o","l","l","e","h"]
 </pre><p><strong class="example">Example 2:</strong></p>
@@ -38,25 +38,172 @@
 <details>
 <summary>Click to expand</summary>
 
-**Title**: Python 3 ~actually~ easiest solution
-**Author**: [@drblessing](https://leetcode.com/drblessing/)
-**Upvotes**: 136 👍
-**Link**: [View Original Post](https://leetcode.com/problems/reverse-string/solutions/670137/)
+**Title**: [Java/C++] 3-Way's Visual Solution
+**Author**: [@hi-malik](https://leetcode.com/hi-malik/)
+**Upvotes**: 201 👍
+**Link**: [View Original Post](https://leetcode.com/problems/reverse-string/solutions/1901756/)
 
 ---
 
-**It\'s so simiple, a caveman could do it**
+How\'s going Ladies - n - Gentlemen today we are going to solve another coolest problem i.e. **Reverse String**
 
 ```
-class Solution:
-    def reverseString(self, s: List[str]) -> None:
-        s[:] = s[::-1]
+This is A way easy Problem, if you encounter this in your Technical Interview, belive me you are way more lucky <^^> 
 ```
 
-**Note:**
-`s[:] = s[::-1]` is required **NOT** `s = s[::-1]` because you have to edit the list **inplace**. 
-Under the hood, `s[:] =` is editing the actual memory bytes s points to, and `s = ` points the variable name `s` to other bytes in the memory.
+So, to solve this problem there are couple of ways to do that.
+```
+We gonna solve this problem in 3 simple & effective way\'s 
+```
+**1. Two Pointer\'s**
 
-(easiest except .reverse())
+**`Visuall EXPLANATION :-`**
+
+![image](https://assets.leetcode.com/users/images/75d33fe6-b487-4781-80de-5b6bfe447021_1648774237.6632404.gif)
+
+
+**Java**
+```
+class Solution {
+    public void reverseString(char[] s) {
+        int i = 0;
+        int j = s.length - 1;
+        
+        while(i <= j){
+            char temp = s[i];
+            s[i] = s[j];
+            s[j] = temp;
+            i++;
+            j--;
+        }
+    }
+}
+```
+**C++**
+```
+class Solution {
+public:
+    void reverseString(vector<char>& s) {
+        int i = 0;
+        int j = s.size() - 1;
+        
+        while(i <= j){
+            char temp = s[i];
+            s[i] = s[j];
+            s[j] = temp;
+            i++;
+            j--;
+        }
+    }
+};
+```
+
+ANALYSIS :-
+* **Time Complexity :-** BigO(N)
+
+* **Space Complexity :-** BigO(1)
+
+**2. Recursive Call**
+
+Explanation is same as Two Pointer\'s what only different happening is, we are solve this using our fucntion call every time. We are just doing the work to reverse only **1 time** first & last element, rest one we are not worrying about!! Because recursion will do that for us :)
+
+**Java**
+```
+class Solution {
+    public void reverseString(char[] s) {
+        int i = 0;
+        int j = s.length - 1;
+        solve(s, i, j);
+    }
+    public void solve(char[] s, int i, int j){
+        if(i >= j) return;
+        char temp = s[i];
+        s[i] = s[j];
+        s[j] = temp;
+        solve(s, ++i, --j);
+    }
+}
+```
+**C++**
+```
+class Solution {
+public:
+    void reverseString(vector<char>& s) {
+        int i = 0;
+        int j = s.size() - 1;
+        solve(s, i, j);
+    }
+    void solve(vector<char>& s, int i, int j){
+        if(i >= j) return;
+        char temp = s[i];
+        s[i] = s[j];
+        s[j] = temp;
+        solve(s, ++i, --j);
+    }
+};
+```
+
+ANALYSIS :-
+* **Time Complexity :-** BigO(N)
+
+* **Space Complexity :-** BigO(N)
+
+**3. Stack**
+
+**`Visuall EXPLANATION :-`**
+
+![image](https://assets.leetcode.com/users/images/6184e953-8895-4444-b1ed-5b288e955acc_1648775574.5048985.gif)
+
+
+**Java**
+```
+class Solution {
+    public void reverseString(char[] s) {
+        Stack<Character> st = new Stack<>();
+        String str = new String(s);
+        for(int i = 0; i < str.length(); i++){
+            st.push(s[i]);
+        }
+        char ans[] = new char[s.length];
+        int i = 0;
+        while(st.size() > 0){
+            s[i++] = st.pop();
+        }
+        for(int j = 0; j < str.length(); j++){
+            ans[j] = str.charAt(j);
+        }
+    }
+}
+```
+**C++**
+```
+class Solution {
+public:
+    void reverseString(vector<char>& s) {
+        //create a stack
+        stack<char> st;
+        //loop through the string, to add all the string elements in stack
+        for(int i=0;i<s.size();i++){
+            //create a variable to add the values
+            char ch = s[i];
+            st.push(ch);
+        }
+        //empty the original string
+        s.clear();
+        //add the stack elements to the string
+        while(!st.empty()){
+            char ch = st.top();
+            //reversed
+            s.push_back(ch);
+            st.pop();
+        }
+    }
+};
+```
+
+ANALYSIS :-
+* **Time Complexity :-** BigO(N)
+
+* **Space Complexity :-** BigO(N)
 
 </details>
