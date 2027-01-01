@@ -4,11 +4,11 @@
 |-------|-------|
 | **Platform** | LeetCode |
 | **Difficulty** | Easy |
-| **Language** | python3 |
+| **Language** | java |
 | **Solved On** | January 1, 2027 |
 | **Link** | [View Problem](https://leetcode.com/problems/first-bad-version/) |
-| **Runtime** | 41 ms |
-| **Memory** | 19.6 MB |
+| **Runtime** | 13 ms |
+| **Memory** | 41.7 MB |
 
 ## Problem Description
 
@@ -19,7 +19,7 @@
 <p>You are given an API <code>bool isBadVersion(version)</code> which returns whether <code>version</code> is bad. Implement a function to find the first bad version. You should minimize the number of calls to the API.</p>
 
 <p>&nbsp;</p>
-<p><span class="float-right -my-0.5 ml-2 inline-flex select-none items-center" data-example-lang-controls=""><span role="group" class="inline-flex h-6 items-center rounded-sd-md bg-sd-muted p-0.5" data-example-lang-toggle=""><button type="button" aria-pressed="true" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-sd-border bg-sd-background text-sd-foreground">Original</button><button type="button" aria-pressed="false" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-transparent text-sd-muted-foreground hover:text-sd-foreground">Python3</button></span></span><strong class="example">Example 1:</strong></p>
+<p><span class="float-right -my-0.5 ml-2 inline-flex select-none items-center" data-example-lang-controls=""><span role="group" class="inline-flex h-6 items-center rounded-sd-md bg-sd-muted p-0.5" data-example-lang-toggle=""><button type="button" aria-pressed="true" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-sd-border bg-sd-background text-sd-foreground">Original</button><button type="button" aria-pressed="false" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-transparent text-sd-muted-foreground hover:text-sd-foreground">Java</button></span></span><strong class="example">Example 1:</strong></p>
 
 <pre><strong>Input:</strong> n = 5, bad = 4
 <strong>Output:</strong> 4
@@ -49,33 +49,47 @@ Then 4 is the first bad version.
 <details>
 <summary>Click to expand</summary>
 
-**Title**: Python solution, Easy to understand (Binary search) with detailed explanation
-**Author**: [@Yi_Z](https://leetcode.com/Yi_Z/)
-**Upvotes**: 72 👍
-**Link**: [View Original Post](https://leetcode.com/problems/first-bad-version/solutions/1591935/)
+**Title**: Easy Solution in Java
+**Author**: [@hashcoderz](https://leetcode.com/hashcoderz/)
+**Upvotes**: 89 👍
+**Link**: [View Original Post](https://leetcode.com/problems/first-bad-version/solutions/3112480/)
 
 ---
 
-### Solution
-```
-def firstBadVersion(self, n):
-        i = 1
-        j = n
-        while (i < j):
-            pivot = (i+j) // 2
-            if (isBadVersion(pivot)):
-                j = pivot       # keep track of the leftmost bad version
-            else:
-                i = pivot + 1   # the one after the rightmost good version
-        return i
-```
 
-### Remarks
-* We use` i = 1` instead of `0` as base case because there\'s no index operation involved and the product version starts from 1.
-* We use `j` to keep track of the leftmost bad version we have checked, so that any version after` j `would not be the first bad version we want.
-* We use `i `to keep track of the leftmost unknown version which has a good version before it, so that any version before` i` would be a good version.
-* Therefore, `i` would move towards `j` step by step and stop when it becomes the first bad version.
+# Approach
+<!-- Describe your approach to solving the problem. -->
+The code uses a binary search algorithm to find the first bad version of a software.
 
-****Please upvote if you find this post useful, and welcome to any further discussion!***
+
+# Complexity
+- Time complexity: $$O(logn)$$
+<!-- Add your time complexity here, e.g. $$O(n)$$ -->
+
+- Space complexity: $$O(1)$$
+<!-- Add your space complexity here, e.g. $$O(n)$$ -->
+
+# Code
+```
+/* The isBadVersion API is defined in the parent class VersionControl.
+      boolean isBadVersion(int version); */
+
+public class Solution extends VersionControl {
+
+    public int firstBadVersion(int n) {
+        int low = 0;
+        int high = n;
+
+        while(low<=high){
+            int mid = low + (high-low)/2;
+            if(isBadVersion(mid)==true && isBadVersion(mid-1)==false)   return mid;
+            else if(isBadVersion(mid)==false ) low = mid+1;
+            else high= mid;
+        }     
+        return -1;
+    }
+}
+```
+### If you like the solution then please upvote me it gives me encouragement to do more...........
 
 </details>
