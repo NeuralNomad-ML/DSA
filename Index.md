@@ -12,6 +12,7 @@ All solved problems organized by pattern/category.
 - [Binary Search](./LeetCode/Easy/Binary%20Search) - *Easy*
 
 ## Dsa python
+- [Insert at Bottom of Stack](./GeeksForGeeks/Easy/Insert%20at%20Bottom%20of%20Stack) - *Easy*
 - [First Bad Version](./LeetCode/Easy/First%20Bad%20Version) - *Easy*
 - [Reverse String](./LeetCode/Easy/Reverse%20String) - *Easy*
 - [Rotate Array](./LeetCode/Medium/Rotate%20Array) - *Medium*
