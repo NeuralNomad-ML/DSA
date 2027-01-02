@@ -17,3 +17,4 @@ Check these off as you review them!
 - [ ] **Reverse String** (LeetCode - Easy) | [View Solution](./LeetCode/Easy/Reverse%20String)
 - [ ] **Second Largest Digit in a String** (LeetCode - Easy) | [View Solution](./LeetCode/Easy/Second%20Largest%20Digit%20in%20a%20String)
 - [ ] **Insert at Bottom of Stack** (GeeksForGeeks - Easy) | [View Solution](./GeeksForGeeks/Easy/Insert%20at%20Bottom%20of%20Stack)
+- [ ] **Reverse a Stack** (GeeksForGeeks - Medium) | [View Solution](./GeeksForGeeks/Medium/Reverse%20a%20Stack)
