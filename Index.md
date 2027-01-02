@@ -31,3 +31,6 @@ All solved problems organized by pattern/category.
 - [3Sum](./LeetCode/Medium/3Sum) - *Medium*
 - [Two Sum](./LeetCode/Easy/Two%20Sum) - *Easy*
 - [Best Time to Buy and Sell Stock](./LeetCode/Easy/Best%20Time%20to%20Buy%20and%20Sell%20Stock) - *Easy*
+
+## daily problems
+- [Second Largest Digit in a String](./LeetCode/Easy/Second%20Largest%20Digit%20in%20a%20String) - *Easy*
