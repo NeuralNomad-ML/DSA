@@ -4,16 +4,17 @@
 |-------|-------|
 | **Platform** | LeetCode |
 | **Difficulty** | Easy |
-| **Language** | python3 |
+| **Language** | java |
 | **Solved On** | January 2, 2027 |
 | **Link** | [View Problem](https://leetcode.com/problems/second-largest-digit-in-a-string/) |
-| **Runtime** | 0 ms |
-| **Memory** | 19.4 MB |
+| **Runtime** | 2 ms |
+| **Memory** | 43.4 MB |
 
 ## Approach
 
-use list comprehension properly and 
-unique_num=sorted(set(numeric),reverse=True)
+s.toCharArray()
+Character.isDigit(ch)
+int digit= ch-'0'
 
 ## Problem Description
 
@@ -22,7 +23,7 @@ unique_num=sorted(set(numeric),reverse=True)
 <p>An <strong>alphanumeric</strong><strong> </strong>string is a string consisting of lowercase English letters and digits.</p>
 
 <p>&nbsp;</p>
-<p><span class="float-right -my-0.5 ml-2 inline-flex select-none items-center" data-example-lang-controls=""><span role="group" class="inline-flex h-6 items-center rounded-sd-md bg-sd-muted p-0.5" data-example-lang-toggle=""><button type="button" aria-pressed="true" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-sd-border bg-sd-background text-sd-foreground">Original</button><button type="button" aria-pressed="false" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-transparent text-sd-muted-foreground hover:text-sd-foreground">Python3</button></span></span><strong class="example">Example 1:</strong></p>
+<p><span class="float-right -my-0.5 ml-2 inline-flex select-none items-center" data-example-lang-controls=""><span role="group" class="inline-flex h-6 items-center rounded-sd-md bg-sd-muted p-0.5" data-example-lang-toggle=""><button type="button" aria-pressed="true" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-sd-border bg-sd-background text-sd-foreground">Original</button><button type="button" aria-pressed="false" class="h-5 max-w-[10rem] truncate whitespace-nowrap rounded-sd-sm border px-2 text-xs font-normal leading-none border-transparent text-sd-muted-foreground hover:text-sd-foreground">Java</button></span></span><strong class="example">Example 1:</strong></p>
 
 <pre><strong>Input:</strong> s = "dfa12321afd"
 <strong>Output:</strong> 2
@@ -50,22 +51,39 @@ unique_num=sorted(set(numeric),reverse=True)
 <details>
 <summary>Click to expand</summary>
 
-**Title**: Clean python with comments
-**Author**: [@it_bilim](https://leetcode.com/it_bilim/)
-**Upvotes**: 17 👍
-**Link**: [View Original Post](https://leetcode.com/problems/second-largest-digit-in-a-string/solutions/1118787/)
+**Title**: [Java] easy and %100 solution using just two for loop
+**Author**: [@zeldox](https://leetcode.com/zeldox/)
+**Upvotes**: 15 👍
+**Link**: [View Original Post](https://leetcode.com/problems/second-largest-digit-in-a-string/solutions/1168765/)
 
 ---
 
+if you like it pls upvote
+
+Java
+
 ```
-def secondHighest(self, s):
-        t = set()  # create set to store unique digits
-        for i in s:
-            if \'0\'<=i<=\'9\':
-                t.add(int(i))  # add digit to the set
-        if len(t)>1:
-            return sorted(list(t))[-2] #  sort and return second largest one if number of elements are more than 1 
-        return -1     # otherwise return -1
+class Solution {
+    public int secondHighest(String s) {
+        int[] arr = new int[10];
+        for(int i = 0;i<s.length();i++){
+            if(s.charAt(i) - \'0\' <=9 & s.charAt(i)-\'0\' >=0){
+                arr[s.charAt(i)-\'0\']++;
+            }
+        }
+        boolean first = false;
+        for(int i = 9;i>=0;i--){
+            if(arr[i] !=0){
+                if(first)
+                    return i;
+                else first = true;
+            }
+        }
+        
+        
+        return -1;
+    }
+}
 ```
 
 </details>
