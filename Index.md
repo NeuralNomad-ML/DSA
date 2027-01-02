@@ -12,6 +12,7 @@ All solved problems organized by pattern/category.
 - [Binary Search](./LeetCode/Easy/Binary%20Search) - *Easy*
 
 ## Dsa python
+- [Implement Queue using Stacks](./LeetCode/Easy/Implement%20Queue%20using%20Stacks) - *Easy*
 - [Reverse a Stack](./GeeksForGeeks/Medium/Reverse%20a%20Stack) - *Medium*
 - [Insert at Bottom of Stack](./GeeksForGeeks/Easy/Insert%20at%20Bottom%20of%20Stack) - *Easy*
 - [First Bad Version](./LeetCode/Easy/First%20Bad%20Version) - *Easy*
